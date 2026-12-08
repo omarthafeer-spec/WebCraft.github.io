@@ -90,7 +90,7 @@
         const link=new URL(a.dataset.englishHref);
         if(language==='ar') link.searchParams.set('text',whatsapp(link.searchParams.get('text')||''));
         if(a.href!==link.href) a.href=link.href;
-      } else if(href.startsWith('mobile-essentials.html') || href.includes('/mobile-essentials.html') || href.startsWith('index.html') || href.includes('/index.html') || href.includes('/concept.html') || href.startsWith('concept.html') || href.startsWith('/#') || href.startsWith('/?') || href.startsWith('/concept.html')){
+      } else if(href.startsWith('mobile-essentials-demo.html') || href.includes('/mobile-essentials-demo.html') || href.startsWith('mobile-essentials.html') || href.includes('/mobile-essentials.html') || href.startsWith('index.html') || href.includes('/index.html') || href.includes('/concept.html') || href.startsWith('concept.html') || href.startsWith('/#') || href.startsWith('/?') || href.startsWith('/concept.html')){
         const link=new URL(href,location.href);
         link.searchParams.set('lang',language);
         const target=link.pathname+link.search+link.hash;

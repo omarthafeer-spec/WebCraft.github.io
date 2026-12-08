@@ -656,6 +656,7 @@ Object.assign(window.WebCraftArabic, {
   "A storefront that helps shoppers find accessories that fit their phone, see the finish they picked, and confirm both in the bag.": "واجهة متجر تساعد المتسوّق على إيجاد إكسسوارات تناسب هاتفه، ورؤية اللون الذي اختاره، والتأكد من الاثنين في السلة.",
   "Talk to us on WhatsApp": "بدي متجر زي هاد",
   "Hello WebCraft, I saw Mobile Essentials Studio and would like to discuss a Shopify store for my business.": "مرحبًا WebCraft، شفت نموذج Mobile Essentials Studio وحاب أحكي معكم عن تصميم متجر Shopify لمشروعي.",
+  "Explore the demo": "جرّب المتجر",
   "Watch the walkthrough": "شاهد الفيديو",
   "Project at a glance": "المشروع بالأرقام",
   "Demo products": "منتجًا تجريبيًا",

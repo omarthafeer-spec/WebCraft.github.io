@@ -51,3 +51,6 @@ html[dir="rtl"] .case-hero::before{transform:scaleX(-1)}
 .case .case-actions .case-contact{border-color:#fff8f289;color:#fff8f2;background:#10151acc}
 .case .case-contact{font-family:inherit}
 .case .case-tail .case-contact{background:var(--case-peach);color:#181311;border-color:var(--case-peach)}
+
+.case .case-actions .case-demo{background:var(--case-peach);border-color:var(--case-peach);color:#181311}
+.case .case-actions .case-cta{color:#fff8f2;background:#10151acc;border-color:#fff8f289}

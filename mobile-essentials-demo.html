@@ -8,6 +8,8 @@
 <meta property="og:description" content="Try device filtering, finish selection and a simulated cart. No sign-in or payment.">
 <meta property="og:image" content="https://omarthafeer-spec.github.io/WebCraft.github.io/assets/mobile-essentials/campaign.webp">
 <title>Try Mobile Essentials Studio | WebCraft</title>
+<meta name="theme-color" content="#171716">
+<script>(()=>{let mode='dark';try{if(localStorage.getItem('webcraft-demo-mode')==='light')mode='light';}catch{}document.documentElement.dataset.theme=mode;})();</script>
 <style>:root{--ink:#181715;--paper:#f5f1e9;--soft:#e8e3d8;--fog:#625e55;--orange:#ff6532;--rule:#d0c9bc;--wrap:1360px;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
 *,*:before,*:after{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}p{line-height:1.55}h1,h2,h3,p{margin-top:0}h1,h2,h3{letter-spacing:-.065em;line-height:.96}.wrap{width:min(var(--wrap),calc(100% - 96px));margin-inline:auto}[hidden]{display:none!important}:focus-visible{outline:2px solid #ae3600;outline-offset:4px}.skip,.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.skip:focus{clip-path:none;width:auto;height:auto;z-index:20;background:white;padding:12px}
 .mast{background:var(--paper)}.tape{display:flex;justify-content:space-between;background:var(--ink);color:#e5ddd2;padding:9px max(20px,calc((100% - var(--wrap))/2));font:10px/1.3 monospace;letter-spacing:.13em}.tape i,.hero .kicker span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-right:5px}.bar{height:68px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:30px}.wordmark{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:900;letter-spacing:.04em;width:max-content}.mark{font-size:18px;letter-spacing:-.09em;display:flex;align-items:baseline;gap:2px}.mark span{width:5px;height:5px;background:var(--orange);transform:rotate(-18deg)}.bar nav,.actions{display:flex;align-items:center;gap:26px;font-size:13px;font-weight:700}.bar nav a:hover,.search-link:hover{text-decoration:underline;text-underline-offset:5px}.actions{justify-content:end}.bag{white-space:nowrap}.bag span{font:11px monospace;display:inline-grid;place-items:center;background:var(--ink);color:white;border-radius:50%;width:24px;height:24px;margin-left:4px}
@@ -24,6 +26,32 @@
 html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{letter-spacing:0;line-height:1.12}html[dir=rtl] .kicker{letter-spacing:0}html[dir=rtl] .hero::after{transform:scaleX(-1)}html[dir=rtl] .hero picture img{transform:scaleX(-1)}html[dir=rtl] .card-title h3{direction:ltr;text-align:right}
 @media(max-width:760px){.bar{height:auto;min-height:60px;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding-block:9px}.bar .wordmark{max-width:100%;min-width:0;white-space:normal}.bar .actions{gap:10px;grid-column:2;grid-row:1}.preview-links{grid-column:1/-1;gap:15px;font-size:12px}.tape{flex-wrap:wrap;font-size:9px}.hero-content{padding-block:75px 92px}.hero h1{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+:root{color-scheme:light;--control-bg:#fff9f1;--control-border:#b2a296;--chip-text:#271b16;--chip-accent:#ffae87;--chip-accent-text:#241713}
+html[data-theme=dark]{color-scheme:dark;--ink:#f8efe6;--paper:#171716;--soft:#252320;--fog:#c2b5aa;--rule:#524740;--orange:#ff9c70;--control-bg:#2a2521;--control-border:#645449;--chip-text:#fff2e7;--chip-accent:#ffae87;--chip-accent-text:#241713}
+html[data-theme=dark] .mast{background:#1c1a19}html[data-theme=dark] .tape{background:#100f0f;color:#ead8c9}
+html[data-theme=dark] .catalog{background:#201e1c}html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] .reset{border-color:var(--rule)}
+html[data-theme=dark] .results,html[data-theme=dark] .empty{color:var(--fog)}
+html[data-theme=dark] .card-art{background:var(--soft)}html[data-theme=dark] .foot{background:#100f0f;color:#f8efe6}
+html[data-theme=dark] .bag-drawer{background:#211e1b;color:var(--ink);border-inline-start:1px solid var(--rule)}
+html[data-theme=dark] .bag-drawer::backdrop{background:#000a}html[data-theme=dark] :focus-visible{outline-color:#ffb28d}
+html[data-theme=dark] .skip:focus{background:var(--paper)}html[data-theme=dark] .foot-bottom{color:#dbcbbf}
+.bar{row-gap:10px;padding-block:10px 12px}
+.demo-toolbar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:9px 0 0;border-top:1px solid var(--rule)}
+.demo-preferences{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.demo-toolbar .demo-back,.demo-language,.demo-theme,.cart-control{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:7px;white-space:nowrap;border-radius:999px;border:1px solid var(--control-border);padding:5px 12px;color:var(--chip-text);background:var(--control-bg);font-size:13px;font-weight:750;text-decoration:none}
+.demo-toolbar .demo-back{background:var(--chip-accent);border-color:var(--chip-accent);color:var(--chip-accent-text);padding-inline:13px}
+.demo-language{border-color:var(--control-border);font-weight:800}.demo-language svg,.demo-theme svg,.cart-icon{flex:none}
+.demo-language svg,.demo-theme svg{color:#9e3511}html[data-theme=dark] .demo-language svg,html[data-theme=dark] .demo-theme svg{color:#ffb692}
+.demo-theme .moon-icon,html[data-theme=dark] .demo-theme .sun-icon{display:none}
+html[data-theme=dark] .demo-theme .moon-icon{display:block}
+.cart-control{background:var(--orange);border-color:var(--orange);color:#241713}
+.cart-control .cart-count{background:#241713;color:#fff1e6;margin:0;min-width:23px;padding:0 4px;width:auto;height:23px}
+.demo-back:hover,.demo-language:hover,.demo-theme:hover,.cart-control:hover{filter:brightness(.94)}
+html[dir=rtl] .back-icon{transform:scaleX(-1)}
+html[dir=rtl] .bag-drawer{inset:0 auto 0 0}
+@media(max-width:760px){.bar .actions{gap:0}.demo-toolbar{gap:6px}.demo-preferences{gap:5px}.demo-toolbar .demo-back,.demo-language,.demo-theme,.cart-control{padding-inline:8px;font-size:12px;gap:5px}.demo-toolbar svg,.cart-icon{width:16px;height:16px}}
+@media(max-width:370px){.cart-control .bag-label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.demo-toolbar{flex-wrap:wrap}}
 </style></head><body data-root="/">
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast">
@@ -31,7 +59,14 @@ html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{letter-spacing:0;line-height:
  <div class="bar wrap">
  <a class="wordmark" href="#main"><span class="mark" aria-hidden="true">M<span></span>E</span><span>MOBILE ESSENTIALS</span></a>
  <nav aria-label="Main navigation"><a href="#catalog">Shop</a><a href="#use">Collections</a><a href="#studio">Studio</a></nav>
- <div class="actions"><a class="bag" href="#review-bag" data-cart-open><span class="bag-label">Bag</span> <span data-count>0</span></a></div><div class="preview-links"><a data-case-back href="mobile-essentials.html">Back to WebCraft</a><a data-switch href="?lang=ar" lang="ar">العربية</a></div>
+ <div class="actions"><a class="bag cart-control" href="#review-bag" data-cart-open><svg class="cart-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 3.5h2.4l2.2 11h11.7l2.2-7.5H5.6"/><circle cx="9.2" cy="19.3" r="1.2"/><circle cx="17.8" cy="19.3" r="1.2"/></svg><span class="bag-label">Bag</span><span class="cart-count" data-count>0</span></a></div>
+ <div class="preview-links demo-toolbar">
+  <a class="demo-back" data-case-back href="mobile-essentials.html"><svg class="back-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span>Back to WebCraft</span></a>
+  <div class="demo-preferences">
+   <a class="demo-language" data-switch href="?lang=ar" lang="ar" aria-label="Switch to Arabic"><svg class="language-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18m-9-9c3 3 3 15 0 18m0-18c-3 3-3 15 0 18"/></svg><span data-lang-label>العربية</span></a>
+   <button class="demo-theme" data-theme-toggle type="button" aria-pressed="true" aria-label="Night mode"><svg class="moon-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 15.3A9.2 9.2 0 0 1 8.7 3.2a9.1 9.1 0 1 0 12.1 12.1Z"/></svg><svg class="sun-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4m-10.6 10.6-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3"/></svg><span data-mode-label>Night</span></button>
+  </div>
+ </div>
  </div>
 </header>
 <main id="main" tabindex="-1"><section class="hero">
@@ -111,9 +146,22 @@ all('[data-case-back]').forEach(a=>a.href=baseCase);
 if(ar){
  document.documentElement.lang='ar'; document.documentElement.dir='rtl';
  document.title='جرّب Mobile Essentials Studio | WebCraft';
- langLink.textContent='English';langLink.lang='en';
+ q('[data-lang-label]',langLink).textContent='English';langLink.lang='en';langLink.setAttribute('aria-label','Switch to English');
 }
 const languageHref=()=>{langLink.href='?lang='+(ar?'en':'ar')+location.hash;};
+const modeButton=q('[data-theme-toggle]');
+const applyMode=(mode,save=false)=>{
+ const night=mode==='dark';
+ document.documentElement.dataset.theme=mode;
+ modeButton.setAttribute('aria-pressed',String(night));
+ modeButton.setAttribute('aria-label',ar?'الوضع الليلي':'Night mode');
+ q('[data-mode-label]',modeButton).textContent=ar?(night?'ليلي':'نهاري'):(night?'Night':'Day');
+ q('meta[name="theme-color"]').content=night?'#171716':'#f5f1e9';
+ if(save){try{localStorage.setItem('webcraft-demo-mode',mode);}catch{}}
+};
+applyMode(document.documentElement.dataset.theme==='light'?'light':'dark');
+modeButton.addEventListener('click',()=>applyMode(document.documentElement.dataset.theme==='dark'?'light':'dark',true));
+
 const translateStatic=root=>{
  if(!ar)return;
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);

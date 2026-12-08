@@ -90,7 +90,7 @@
         const link=new URL(a.dataset.englishHref);
         if(language==='ar') link.searchParams.set('text',whatsapp(link.searchParams.get('text')||''));
         if(a.href!==link.href) a.href=link.href;
-      } else if(href.startsWith('index.html') || href.includes('/index.html') || href.includes('/concept.html') || href.startsWith('concept.html') || href.startsWith('/#') || href.startsWith('/?') || href.startsWith('/concept.html')){
+      } else if(href.startsWith('mobile-essentials.html') || href.includes('/mobile-essentials.html') || href.startsWith('index.html') || href.includes('/index.html') || href.includes('/concept.html') || href.startsWith('concept.html') || href.startsWith('/#') || href.startsWith('/?') || href.startsWith('/concept.html')){
         const link=new URL(href,location.href);
         link.searchParams.set('lang',language);
         const target=link.pathname+link.search+link.hash;
@@ -100,6 +100,7 @@
   }
   function metadata() {
     if(language==='en'){document.title=originalTitle;}
+    else if(document.body.classList.contains('case')){document.title=translate(originalTitle);}
     else if(document.querySelector('.site-header')){
       const params=new URLSearchParams(location.search);
       const brand={sufra:'سفرة',sahab:'سحاب',forn:'فرن',nabaa:'سفرة'}[params.get('project')]||'سحاب';
@@ -107,7 +108,7 @@
       document.title=brand+' — '+page+' | نموذج WebCraft';
     } else document.title='WebCraft — مواقع تمنح أعمالك حضورًا مميّزًا';
     const meta=document.querySelector('meta[name="description"]');
-    if(meta)meta.content=language==='en'?originalDescription:document.querySelector('.site-header')?'نموذج موقع ضيافة متكامل من تصميم WebCraft. تصفّح القائمة والحكاية والصور.':'تصمّم WebCraft مواقع سريعة ومتجاوبة للشركات والمطاعم والمقاهي والمخابز. استكشف أعمالنا وقدّر تكلفة مشروعك.';
+    if(meta)meta.content=language==='en'?originalDescription:document.body.classList.contains('case')?translate(originalDescription):document.querySelector('.site-header')?'نموذج موقع ضيافة متكامل من تصميم WebCraft. تصفّح القائمة والحكاية والصور.':'تصمّم WebCraft مواقع سريعة ومتجاوبة للشركات والمطاعم والمقاهي والمخابز. استكشف أعمالنا وقدّر تكلفة مشروعك.';
   }
   function apply() {
     observer?.disconnect();

@@ -642,3 +642,46 @@ This portfolio website does not accept orders. The pastry box demonstrates how a
 `.trim().split('\n').map(line => line.split('|')));
 
 Object.assign(window.WebCraftArabic, {"Website concepts & demos":"نماذج مواقع وتجارب تفاعلية","Restaurant · Interactive portfolio demo":"مطعم · تجربة تفاعلية ضمن معرض الأعمال","A bilingual restaurant experience with customizable meals and an interactive shopping bag.":"تجربة موقع مطعم بلغتين، مع تخصيص الوجبات وسلة تفاعلية.","Arabic & English · Product customization · Persistent shopping bag":"عربي وإنجليزي · تخصيص الوجبات · سلة محفوظة","Portfolio preview only. Not the official restaurant website; no orders or payments are accepted.":"نسخة عرض فقط، وليست الموقع الرسمي للمطعم؛ لا تستقبل طلبات أو مدفوعات.","Explore the GYROMANIA interactive portfolio demo and three original WebCraft concepts: Sufra, Sahab and Forn. The three concept brands are fictional; GYROMANIA is a demonstration, not an official restaurant service.":"استكشف تجربة GYROMANIA التفاعلية وثلاثة نماذج أصلية من WebCraft: سفرة وسحاب وفرن. العلامات الثلاث افتراضية، وGYROMANIA نسخة عرض وليست خدمة رسمية للمطعم."});
+
+
+/* Mobile Essentials Studio */
+Object.assign(window.WebCraftArabic, {
+  "Explore WebCraft’s hospitality and eCommerce demos. These are portfolio projects, not live stores or official restaurant services.": "استكشف نماذج WebCraft للضيافة والتجارة الإلكترونية. هذه مشاريع عرض وليست متاجر عاملة أو خدمات رسمية للمطاعم.",
+  "eCommerce · Shopify concept": "تجارة إلكترونية · نموذج Shopify",
+  "A mobile-first accessories storefront that helps shoppers match products to their device.": "واجهة متجر إكسسوارات مصممة للموبايل، تساعد المتسوّق على اختيار المنتجات المناسبة لجهازه.",
+  "18 demo products · Device filters · Finish-specific imagery": "18 منتجًا تجريبيًا · فلترة حسب الجهاز · صور حسب اللون",
+  "View case study": "شاهد تفاصيل المشروع",
+  "All work": "كل المشاريع",
+  "WebCraft / Shopify concept": "WebCraft / نموذج Shopify",
+  "A storefront that helps shoppers find accessories that fit their phone, see the finish they picked, and confirm both in the bag.": "واجهة متجر تساعد المتسوّق على إيجاد إكسسوارات تناسب هاتفه، ورؤية اللون الذي اختاره، والتأكد من الاثنين في السلة.",
+  "Talk to us on WhatsApp": "بدي متجر زي هاد",
+  "Hello WebCraft, I saw Mobile Essentials Studio and would like to discuss a Shopify store for my business.": "مرحبًا WebCraft، شفت نموذج Mobile Essentials Studio وحاب أحكي معكم عن تصميم متجر Shopify لمشروعي.",
+  "Watch the walkthrough": "شاهد الفيديو",
+  "Project at a glance": "المشروع بالأرقام",
+  "Demo products": "منتجًا تجريبيًا",
+  "Collections": "مجموعات",
+  "Product variants": "خيارًا للمنتجات",
+  "24-second walkthrough": "فيديو توضيحي في 24 ثانية",
+  "From device filter to bag": "من فلترة الجهاز إلى السلة",
+  "Filter the collection for iPhone 16 Pro, open Arc Case, and switch the finish from Sand to Graphite. The product photo updates, and the bag shows the exact model and finish.": "فلتر المجموعة حسب iPhone 16 Pro، وافتح Arc Case، وغيّر اللون من Sand إلى Graphite. تتغيّر الصورة ويظهر الموديل واللون المحددان في السلة.",
+  "Portfolio concept for a fictional brand. This video uses an offline preview with a simulated bag and no live checkout.": "نموذج بورتفوليو لعلامة افتراضية. الفيديو يسجّل معاينة غير متصلة بالمتجر، بسلة تجريبية وبدون دفع فعلي.",
+  "Mobile Essentials Studio walkthrough": "فيديو توضيحي لمشروع Mobile Essentials Studio",
+  "Open the walkthrough video": "افتح الفيديو",
+  "The shopping experience": "تجربة التصفّح",
+  "Three details worth a closer look": "ثلاث تفاصيل من تجربة المتجر",
+  "Catalog filtered for iPhone 16 Pro": "الكتالوج بعد الفلترة حسب iPhone 16 Pro",
+  "01 · Device filter": "01 · فلترة حسب الجهاز",
+  "Compatible items and universal gear stay visible.": "تبقى المنتجات المناسبة للجهاز والإكسسوارات العامة ظاهرة.",
+  "Arc Case in Graphite with the iPhone 16 Pro selected": "غطاء Arc Case بلون Graphite لموديل iPhone 16 Pro",
+  "02 · Finish-specific imagery": "02 · صورة لكل لون",
+  "The photo changes when the shopper picks a finish.": "تتغيّر صورة المنتج حسب اللون الذي يختاره المتسوّق.",
+  "Demo bag showing the Arc Case, iPhone 16 Pro, Graphite, and $32.00": "سلة تجريبية تعرض Arc Case لموديل iPhone 16 Pro بلون Graphite وسعر 32 دولارًا",
+  "03 · Variant confirmation": "03 · تأكيد الاختيار",
+  "The bag repeats the model and finish before checkout.": "تعرض السلة موديل الهاتف واللون المحددين قبل الدفع.",
+  "Explore WebCraft": "استكشف WebCraft",
+  "Planning a storefront?": "بتخطط لمتجر إلكتروني؟",
+  "Talk to WebCraft": "تواصل مع WebCraft",
+  "Mobile Essentials Studio | WebCraft": "Mobile Essentials Studio | مشروع من WebCraft",
+  "A mobile-first Shopify storefront concept by WebCraft. Explore how device filtering, finish-specific images and exact variant selection work together.": "نموذج متجر Shopify من WebCraft يوضح فلترة الجهاز وتغيير صور الألوان وتأكيد الاختيار في السلة."
+});
+Object.assign(window.WebCraftArabic, {"Explore WebCraft’s services":"تعرّف على خدمات WebCraft"});

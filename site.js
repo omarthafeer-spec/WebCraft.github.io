@@ -6,25 +6,21 @@
   const money = (value) => `JOD ${Number(value).toLocaleString('en-US')}`;
 
   const plans = {
-    basic: { name: 'Basic', price: 249, original: 349 },
-    professional: { name: 'Professional', price: 499, original: 749 },
-    premium: { name: 'Premium', price: 849, original: 1299 }
+    basic: {name:'Starter',price:25,original:35},
+    professional:{name:'Business',price:59,original:89},
+    premium:{name:'Catalog',price:99,original:139},
+    store:{name:'E-commerce',price:249}
   };
+  const scopeText={"basic":"Static page in one language. For two languages or CMS editing, choose Business.","professional":"Up to three pages. Arabic and English with your approved copy. Basic text and image editing on a supported CMS only.","premium":"Five pages and ten items maximum. Arabic and English with your copy, basic editing on a supported CMS, two supplied sections and 14 calendar days of technical fixes after delivery.","store":"Store setup only. Payment, booking, inventory and custom admin are separate."};
   const extras = {
-    extra_page: { name: 'Extra page', price: 35 },
-    bilingual: { name: 'Arabic + English', price: 90 },
-    booking: { name: 'Booking system', price: 80 },
-    ecommerce: { name: 'E-commerce', price: 250 },
-    payment_gateway: { name: 'Online payment setup', price: 150 },
-    domain: { name: 'Domain registration', price: 18 },
-    hosting: { name: '1-year hosting', price: 85 },
-    content_writing: { name: 'Content writing', price: 120 },
-    advanced_seo: { name: 'Advanced SEO', price: 130 },
-    priority_delivery: { name: 'Priority delivery', price: 100 },
-    premium_motion: { name: 'Premium motion', price: 120 },
-    brand_system: { name: 'Mini brand system', price: 180 },
-    cms: { name: 'Content manager', price: 100 },
-    analytics: { name: 'Analytics setup', price: 45 }
+    bilingual: { name: 'Arabic + English', price: 25 },
+    content_writing: { name: 'Content writing', price: 40 },
+    advanced_seo: { name: 'Advanced SEO', price: 50 },
+    priority_delivery: { name: 'Priority delivery', price: 35 },
+    premium_motion: { name: 'Premium motion', price: 30 },
+    brand_system: { name: 'Mini brand system', price: 70 },
+    cms: { name: 'Basic CMS editing', price: 60 },
+    analytics: { name: 'Analytics setup', price: 15 }
   };
 
   function addRuntimeStyles() {
@@ -77,7 +73,9 @@
       const open = nav.classList.toggle('open');
       menu.setAttribute('aria-expanded', String(open));
     });
-    $$('.nav a').forEach((link) => link.addEventListener('click', () => nav?.classList.remove('open')));
+    function closeMenu(){ nav.classList.remove('open');menu.setAttribute('aria-expanded','false'); }
+    $$('.nav a').forEach(link=>link.addEventListener('click',closeMenu));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus();}});
 
     $$('.phone, .floating-contact, a[href^="tel:"]').forEach((link) => {
       link.href = 'tel:+962795069114';
@@ -96,7 +94,7 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.02 });
     $$('.reveal').forEach((el) => observer.observe(el));
     $$('.magnetic').forEach((button) => {
       button.addEventListener('pointermove', (event) => {
@@ -171,38 +169,47 @@
   }
 
   function totalFor(plan, addonIds = []) {
-    return plans[plan].price + addonIds.reduce((sum, id) => sum + (extras[id]?.price || 0), 0);
+    return plans[plan].price + [...new Set(addonIds)].reduce((sum, id) => sum + (extras[id]?.price || 0), 0);
   }
 
   function quoteLink(plan, addonIds = []) {
     const message = `Hello WebCraft, I'd like to discuss the ${plans[plan].name} package. Estimated budget: ${money(totalFor(plan, addonIds))}. Extras: ${addonIds.map(id => extras[id].name).join(', ') || 'None'}. Please confirm my project scope and quote.`;
     const localized = window.WebCraftI18n?.quote(plans[plan].name, addonIds.map(id => extras[id].name), totalFor(plan, addonIds));
-    return 'https://wa.me/962795069114?text=' + encodeURIComponent(localized || message);
+    return 'https://wa.me/962795069114?text=' + encodeURIComponent((localized || message)+'\n'+(localized?window.WebCraftI18n.translate(scopeText[plan]):scopeText[plan]));
   }
 
   function setupPricing() {
       $$('.price-card').forEach(card => {
       const key = card.dataset.package;
-      $('.price', card).innerHTML = '<sup>JOD</sup>' + plans[key].price;
+      $('.price', card).innerHTML = '<del>'+plans[key].original+'</del><b>'+plans[key].price+'</b><sup>JOD</sup>';
       const action = $('.book-button', card);
       const link = document.createElement('a');
       link.className = 'book-button';
       link.href = quoteLink(key);
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.innerHTML = 'Discuss ' + plans[key].name + ' <b>↗</b>';
+      link.innerHTML = 'WhatsApp · ' + plans[key].name + ' <b>↗</b>';
       action.replaceWith(link);
     });
   }
 
   function buildBlueprint() {
     const grid = $('.pricing-grid');
+    if(grid){$('.commerce22 bdi').textContent=money(plans.store.price);$('.commerce22 a').href=quoteLink('store');$('.commerce22 .langfee').textContent=money(extras.bilingual.price)}
     if (!grid || $('#blueprint')) return;
-    const steps = [
-      { key: 'type', title: 'What are you building?', options: [['landing','Focused landing page'],['business','Business website'],['portfolio','Portfolio website'],['catalogue','Menu or product catalogue'],['whatsapp','Product requests through WhatsApp'],['store','Full store with cart and orders']] },
-      { key: 'size', title: 'How much content?', options: [['one','One focused page'],['small','Up to 4 pages'],['medium','Up to 8 pages'],['large','More than 8 pages']] },
+    const costHint=value=>{
+ const id=({writing:'content_writing',advanced:'advanced_seo',priority:'priority_delivery'})[value]||value;
+ const tier=({landing:'basic',business:'basic',portfolio:'basic',catalogue:'premium',whatsapp:'premium',store:'store',one:'basic',small:'professional',medium:'premium'})[value];
+ const quote=['booking','payment_gateway','large'].includes(id);
+ const amount=extras[id]?.price;
+ if(!quote&&!tier&&!amount)return '';
+ return '<b class="amount21">'+(quote?'Separate quote':tier?'<span>Minimum</span> <bdi>'+money(plans[tier].price)+'</bdi>':'+<bdi>'+money(amount)+'</bdi>')+'</b>'
+};
+const explanations={"landing":"One offer and one contact action. Starter covers five sections on a single page.","business":"Introduce services and contact details. Two or three pages select Business.","portfolio":"Show project photos and descriptions. Page count determines the tier.","catalogue":"Browse up to ten supplied items by category. No cart or checkout.","whatsapp":"A prepared message names the chosen item. You handle each request manually.","store":"Cart, checkout and order intake replace the brochure price. Payment connection is separate.","one":"One address with scrolling sections. Catalog and store minimums still apply.","small":"For example, Home, Services and Contact. Business minimum.","medium":"Add a gallery or menu. Catalog minimum for informational sites.","large":"Only the base is shown. Extra pages need a quote. An exact count overrides this range.","single":"Supply approved text in one language. No language fee.","bilingual":"Supply both translations. Starter moves to Business. Included in Business and Catalog, +25 JOD for a store.","booking":"Calendar availability and automated confirmations need a quote. A WhatsApp enquiry is manual.","payment_gateway":"Gateway setup needs a quote. Provider approval and transaction fees are separate.","cms":"Standard text and photo editing on a supported CMS. Starter moves to Business. Included in Business and Catalog, +60 JOD for stores. No custom dashboard.","analytics":"One setup to track visits. Paid tools are separate.","ready":"Provide final text, logo and usable photos. No writing fee.","writing":"Writing allowance for the project. Confirm length separately. Translation excluded.","basic":"Page titles and descriptions. No extra charge.","advanced":"Additional search optimisation. Agree target pages first. Rankings are not guaranteed.","standard":"Agree a date after reviewing the material. No rush fee.","priority":"Request an earlier slot, subject to availability. No guaranteed date."};const steps = [
+      { key: 'type', title: 'Choose your website type', options: [['landing','Focused landing page'],['business','Business website'],['portfolio','Portfolio website'],['catalogue','Menu or product catalogue'],['whatsapp','Product requests through WhatsApp'],['store','Full store with cart and orders']] },
+      { key: 'size', title: 'How much content?', options: [['one','One focused page'],['small','2–3 pages'],['medium','4–5 pages'],['large','More than 5 pages']] },
       { key: 'language', title: 'Which languages?', options: [['single','One language'],['bilingual','Arabic + English']] },
-      { key: 'functions', title: 'What should it do?', multiple: true, options: [['booking','Accept bookings'],['payment_gateway','Accept online payments'],['cms','Let me edit content'],['analytics','Track visitors']] },
+      { key: 'functions', title: 'What should it do?', multiple: true, options: [['booking','Accept bookings'],['payment_gateway','Accept online payments'],['cms','Edit text and photos in a supported CMS'],['analytics','Track visitors']] },
       { key: 'content', title: 'Is your content ready?', options: [['ready','Yes, content is ready'],['writing','I need content writing']] },
       { key: 'seo', title: 'How much search support?', options: [['basic','SEO-ready structure'],['advanced','Advanced SEO setup']] },
       { key: 'delivery', title: 'Preferred timeline?', options: [['standard','Standard schedule'],['priority','Priority delivery']] }
@@ -210,16 +217,16 @@
     const blueprint = document.createElement('section');
     blueprint.id = 'blueprint';
     blueprint.className = 'blueprint reveal';
-    blueprint.innerHTML = `<div class="blueprint-top"><div><span>WebCraft project blueprint</span><h3>Build a clearer estimate.</h3></div><div><span class="blueprint-count">Step 1 of ${steps.length}</span><div class="blueprint-progress"><i></i></div></div></div><div class="blueprint-body">${steps.map((step, index) => `<div class="blueprint-step${index === 0 ? ' active' : ''}" data-index="${index}"><small>0${index + 1} / YOUR PROJECT</small><h3>${step.title}</h3><div class="blueprint-options">${step.options.map(([value,label]) => `<button type="button" class="blueprint-option" data-value="${value}">${label}<span>${step.multiple ? 'Select if needed' : 'Choose this option'}</span></button>`).join('')}</div><div class="blueprint-actions"><button type="button" class="blueprint-restart">Start over</button><button type="button" class="blueprint-next" disabled>${index === steps.length - 1 ? 'See my estimate' : 'Continue →'}</button></div></div>`).join('')}<div class="blueprint-step" data-index="${steps.length}"><div class="blueprint-result"><div><small>YOUR RECOMMENDED START</small><h3 class="result-title"></h3><p>This is a transparent starting estimate. WebCraft confirms the exact scope with you before production begins.</p><p class="estimate-exclusions">Estimate only. Domain, hosting, provider fees and renewals are excluded. Store and gateway setup are added only when selected; provider approval and running costs remain separate.</p><button type="button" class="blueprint-restart">Start over</button></div><div class="result-card"><p><span>Base package</span><b class="result-base"></b></p><p><span>Selected extras</span><b class="result-extras"></b></p><p><span>Estimated total</span><b class="result-price"></b></p><button type="button" class="button blueprint-book">Discuss this estimate ↗</button><button type="button" class="copy-estimate">Copy estimate</button><p class="copy-status" role="status" aria-live="polite"></p></div></div></div></div>`;
+    blueprint.innerHTML = `<div class="blueprint-top"><div><span>WebCraft project blueprint</span><h3>Build a clearer estimate.</h3></div><div><span class="blueprint-count">Step 1 of ${steps.length}</span><div class="blueprint-progress"><i></i></div></div></div><div class="blueprint-live" data-no-translate role="status" aria-live="polite" aria-atomic="true"><div class="live-copy"><strong data-live-label></strong><span data-live-package></span></div><div class="live-values"><bdi data-live-total>—</bdi><small data-live-extra></small></div></div><p class="r3note">Choose one answer per step. Features are optional and can be combined. Each subtotal previews your choice. Extras apply once per project. Launch estimates assume one of the first five eligible clients with supplied materials. Domain registration, hosting and annual renewals are separate provider costs.</p><div class="blueprint-body">${steps.map((step, index) => `<div class="blueprint-step${index === 0 ? ' active' : ''}" data-index="${index}"><small>0${index + 1} / YOUR PROJECT</small><h3>${step.title}</h3><div class="blueprint-options">${step.options.map(([value,label]) => `<button type="button" class="blueprint-option" data-value="${value}">${label}<span>${explanations[value]}</span>${costHint(value)}</button>`).join('')}</div><div class="blueprint-actions"><button type="button" class="blueprint-restart">Start over</button><button type="button" class="blueprint-next" disabled>${index === steps.length - 1 ? 'See my estimate' : 'Continue →'}</button></div></div>`).join('')}<div class="blueprint-step" data-index="${steps.length}"><div class="blueprint-result"><div><small>YOUR RECOMMENDED START</small><h3 class="result-title"></h3><p>This is a transparent starting estimate. WebCraft confirms the exact scope with you before production begins.</p><p class="estimate-exclusions">Estimate only. Domain, hosting, provider fees and renewals are excluded. Booking and payment integrations require separate quotes. A store replaces the brochure rate.</p><button type="button" class="blueprint-restart">Start over</button></div><div class="result-card"><p><span>Base package</span><b class="result-base"></b></p><p><span>Selected extras</span><b class="result-extras"></b></p><p><span>Estimated total</span><b class="result-price"></b></p><button type="button" class="button blueprint-book">Discuss this estimate ↗</button><button type="button" class="copy-estimate">Copy estimate</button><p class="copy-status" role="status" aria-live="polite"></p></div></div></div></div>`;
     grid.before(blueprint);
-    const scope = window.WebCraftScope?.(blueprint);
+    const scope = window.WebCraftScope?.(blueprint,extras);
     const status=document.createElement('p');status.className='estimate-status';status.setAttribute('role','status');$('.result-card',blueprint).prepend(status);
     const alerts=document.createElement('div');alerts.className='estimate-alerts';$('.blueprint-result',blueprint).append(alerts);
     $('.copy-estimate', blueprint).addEventListener('click', async () => {
-      const text = $('.result-title', blueprint).textContent + '\n' + [...blueprint.querySelectorAll('.result-card > p:not(.copy-status)')].map(p => p.textContent).join('\n') + '\n' + $('.estimate-exclusions', blueprint).textContent;
+      const text = $('.estimate-status',blueprint).textContent+' '+(blueprint.dataset.plan==='store'?'':$('.proposal',blueprint).textContent)+' '+$('.result-title', blueprint).textContent + '\n' + [...blueprint.querySelectorAll('.result-card > p:not(.copy-status)')].map(p => p.textContent).join('\n') + '\n' + $('.estimate-exclusions', blueprint).textContent;
       const status = $('.copy-status', blueprint);
       try {
-        await navigator.clipboard.writeText(text + '\n' + (scope?.text() || '') + '\n' + $('.estimate-alerts',blueprint).textContent);
+        await navigator.clipboard.writeText(text + '\n' + (scope?.text() || '') + '\n' + $('.estimate-alerts',blueprint).innerText);
         status.textContent = 'Estimate copied';
       } catch {
         status.textContent = 'Could not copy automatically. Select and copy the estimate text.';
@@ -228,10 +235,60 @@
 
     const answers = {};
     let current = 0;
+    const estimateFor=(a=answers)=>window.WebCraftEstimate(a,scope?.values()||{},scope?.extras()||[],plans,extras);
+    const live=$('.blueprint-live',blueprint);
+    const setText=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
+    const isArabic=()=>window.WebCraftI18n?.language==='ar'||document.documentElement.lang==='ar';
+    const say=(en,ar)=>isArabic()?ar:en;
+    const liveMoney=n=>isArabic()?Number(n).toLocaleString('en-US')+' د.أ':money(n);
+    const planName=k=>say(plans[k].name,({basic:'البداية',professional:'الأعمال',premium:'الكتالوج',store:'متجر إلكتروني'})[k]);
+    const updateLive=()=>{
+      scope.sync(answers);
+      const currentEstimate=estimateFor();
+      const ready=!!answers.type;
+      let lines=$('.lines4',blueprint);
+      if(!lines){lines=document.createElement('div');lines.className='lines4';lines.setAttribute('data-no-translate','');live.after(lines)}
+      const local=s=>isArabic()?window.WebCraftI18n.translate(s):s;
+      setText(lines,ready?[...currentEstimate.ids.map(id=>local(extras[id].name)+' +'+liveMoney(extras[id].price)),...currentEstimate.review.map(local),...currentEstimate.warnings.map(local)].join(' · '):'');
+      const base=plans[currentEstimate.plan].price, extra=currentEstimate.total-base;
+      const unresolved=currentEstimate.review.length>0||currentEstimate.warnings.length>0;
+      live.dataset.subtotal=ready?String(currentEstimate.total):'';
+      setText($('[data-live-label]',live),say('Live estimate','التقدير المباشر'));
+      setText($('[data-live-total]',live),ready?liveMoney(currentEstimate.total):'—');
+      setText($('[data-live-package]',live),ready?planName(currentEstimate.plan)+' · '+say('base','الباقة الأساسية')+' '+liveMoney(base):say('Choose a project to begin','اختر نوع مشروعك للبدء'));
+      setText($('[data-live-extra]',live),ready?(extra?say('Extras','الإضافات')+' '+liveMoney(extra):say('No priced extras','لا إضافات مدفوعة'))+(unresolved?' · '+say('Review required','تحتاج مراجعة'):''):say('Estimate only','سعر تقديري فقط'));
+      for(const [idx,step] of steps.entries()){
+        if(idx!==current)continue;
+        const activePanel=$('.blueprint-step[data-index="'+idx+'"]',blueprint);
+        for(const btn of $$('.blueprint-option',activePanel)){
+          const value=btn.dataset.value, selected=btn.classList.contains('selected');
+          btn.setAttribute('aria-pressed',String(selected));
+          let node=$('.amount21',btn);
+          if(!node){node=document.createElement('b');node.className='amount21';btn.append(node);}
+          node.setAttribute('data-no-translate','');
+          const candidate={...answers};
+          if(step.multiple){
+            const toggled=new Set(answers.functions||[]);selected?toggled.delete(value):toggled.add(value);candidate.functions=[...toggled];
+          }else candidate[step.key]=value;
+          scope.sync(candidate);const next=estimateFor(candidate);scope.sync(answers);const  diff=next.total-currentEstimate.total;
+          let hint;
+          if(value==='booking'&&scope.values()['Booking workflow']==='WhatsApp reservation enquiry')hint=say('Manual enquiry','استفسار يدوي');else if(['booking','payment_gateway'].includes(value)||(value==='large'&&!scope?.values()?.['Exact page count (optional)']))hint=say('Separate quote','تسعير منفصل');
+          else if(step.multiple){
+            hint=selected?(diff<0?say('Remove','إزالة')+' '+liveMoney(-diff):say('Selected · included','محدد · مشمول')):diff>0?'+'+liveMoney(diff):say('Included','مشمول');
+          }else hint=say('Subtotal','المجموع')+' '+liveMoney(next.total);
+          setText(node,hint);
+        }
+      }
+    };
+    blueprint.addEventListener('input',updateLive);
+    blueprint.addEventListener('change',updateLive);
+    document.addEventListener('webcraft:language',updateLive);
+
     const render = () => {
       $$('.blueprint-step', blueprint).forEach((step, i) => step.classList.toggle('active', i === current));
       $('.blueprint-count', blueprint).textContent = current < steps.length ? `Step ${current + 1} of ${steps.length}` : 'Estimate ready';
       $('.blueprint-progress i', blueprint).style.width = `${Math.min(100, ((current + 1) / steps.length) * 100)}%`;
+      updateLive();
       const heading=$('.blueprint-step.active h3',blueprint);
       if(heading){heading.tabIndex=-1;heading.focus?.({preventScroll:true});}
       blueprint.scrollIntoView?.({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
@@ -263,19 +320,20 @@
           answers[step.key] = button.dataset.value;
           $('.blueprint-next', panel).disabled = false;
         }
+        updateLive();
       }));
       $('.blueprint-next', panel).addEventListener('click', () => {
         if([...panel.querySelectorAll('input')].some(input=>input.value && input.checkValidity && !input.checkValidity())){panel.querySelector('.scope-details').open=true;panel.querySelectorAll('input').forEach(input=>input.reportValidity?.());return;}
-        if (index < steps.length - 1) { current += 1; render(); return; }
+ if (index < steps.length - 1) { current += 1; render(); return; }
         const estimate = window.WebCraftEstimate(answers, scope?.values() || {}, scope?.extras() || [], plans, extras);
         const {plan, ids:unique, included} = estimate;
         blueprint.dataset.plan = plan;
         blueprint.dataset.addons = unique.join(',');
         $('.result-title', blueprint).textContent = `${plans[plan].name} package`;
-        $('.result-base', blueprint).textContent = money(plans[plan].price);
+        if(!blueprint.querySelector('.proposal'))$('.result-price',blueprint).parentElement.insertAdjacentHTML('afterend','<small class="proposal"></small>');blueprint.querySelector('.proposal').hidden=plan==='store';$('.result-base', blueprint).textContent = money(plans[plan].price);
         $('.result-extras', blueprint).textContent = unique.length ? unique.map((id) => extras[id].name).join(', ') : 'None';
-        $('.result-price', blueprint).textContent = money(totalFor(plan, unique));
-        scope?.update(plan,unique,extras,plans[plan].price,included);
+        $('.result-price', blueprint).textContent = money(estimate.total);
+        scope?.update(plan,unique,extras,plans[plan].price,included,scopeText[plan],estimate.upgraded?'Business applies because a static Starter page supports one language and no CMS.':'');
         const alerts=$('.estimate-alerts',blueprint);alerts.replaceChildren();
         const addNote=(title,items)=>{if(!items.length)return;const heading=document.createElement('h4');heading.textContent=title;const list=document.createElement('ul');items.forEach(message=>{const li=document.createElement('li');li.textContent=message;list.append(li);});alerts.append(heading,list);};
         addNote('Check these answers',estimate.warnings);
@@ -289,19 +347,20 @@
     });
     $$('.blueprint-restart', blueprint).forEach((button) => button.addEventListener('click', reset));
     const edit=document.createElement('button');edit.type='button';edit.className='blueprint-back';edit.textContent='Edit my answers';edit.addEventListener('click',()=>{current=0;render();});$('.blueprint-result',blueprint).prepend(edit);
+    updateLive();
     $('.blueprint-book', blueprint).addEventListener('click', () => {
       const link=new URL(quoteLink(blueprint.dataset.plan, (blueprint.dataset.addons || '').split(',').filter(Boolean)));
-      link.searchParams.set('text',link.searchParams.get('text')+'\n\n'+$('.estimate-status',blueprint).textContent+'\n'+(scope?.text() || '')+'\n'+$('.estimate-alerts',blueprint).textContent);
+      link.searchParams.set('text',link.searchParams.get('text')+'\n'+say('Priced subtotal','المجموع المسعّر')+' '+$('.result-price',blueprint).textContent+'\n'+$('.estimate-exclusions',blueprint).textContent+'\n\n'+$('.estimate-status',blueprint).textContent+'\n'+(scope?.text() || '')+'\n'+$('.estimate-alerts',blueprint).innerText);
       window.open(link.href, '_blank', 'noopener,noreferrer');
     });
   }
 
   addRuntimeStyles();
   setHonestContent();
-  setupAmbientBackground();
+
   setupNavigation();
   setupPricing();
   buildBlueprint();
-  setupEnhancedMotion();
+
   setupMotion();
 })();

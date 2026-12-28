@@ -1,1 +1,35 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WebCraft</title><p>الحجز والدفع الإلكتروني غير متاحين عبر الموقع.</p><a href="index.html#packages">العودة إلى WebCraft / Back to WebCraft</a></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebCraft</title>
+<style>
+body{background:#f7f5ed;color:#191915;margin:0;font:20px/1.65 Arial,sans-serif}main{max-width:44rem;margin:10vh auto;padding:5vw}nav{display:flex;justify-content:space-between;border-bottom:1px solid #19191555;padding-bottom:1rem}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.2;margin:10vh 0 1rem}a{color:#a12b0e;text-underline-offset:5px}a:focus-visible{outline:3px solid;outline-offset:6px}
+</style>
+<link rel="stylesheet" href="review.css"><script src="review.js"></script></head>
+<body>
+<main>
+<nav><b>WebCraft</b><a href="?lang=en" lang="en">English</a></nav>
+<h1>خلّينا نحكي عن مشروعك</h1>
+<p>الحجز والدفع الإلكتروني غير متاحين عبر الموقع. فيك تشوف الباقات وتطلب تقدير للتكلفة قبل ما تبدأ.</p>
+<a id="packages" href="index.html?lang=ar#packages">استعرض الباقات</a>
+</main>
+<script>
+const lang=new URLSearchParams(location.search).get('lang');
+if(lang==='en'||(!lang&&navigator.language.startsWith('en'))){
+  document.documentElement.lang='en';
+  document.documentElement.dir='ltr';
+  const toggle=document.querySelector('nav a');
+  toggle.lang='ar';
+  toggle.textContent='العربية';
+  toggle.href='?lang=ar';
+  document.querySelector('h1').textContent='Let’s talk about your project';
+  document.querySelector('p').textContent='Bookings and online payments are unavailable on this site. Explore the packages and request an estimate before you start.';
+  const packages=document.getElementById('packages');
+  packages.textContent='Explore packages';
+  packages.href='index.html?lang=en#packages';
+}
+</script>
+</body>
+</html>

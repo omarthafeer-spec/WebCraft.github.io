@@ -26,7 +26,7 @@ nav{height:80px;display:flex;align-items:center;justify-content:space-between;ga
 .menu-btn{display:none;background:transparent;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:18px;color:var(--ink)}
 
 .hero{min-height:100vh;padding:135px 0 80px;position:relative;display:grid;align-items:center;overflow:hidden;background:var(--dark);color:#fff}
-.hero-bg{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(23,18,14,.92) 0%,rgba(23,18,14,.65) 46%,rgba(23,18,14,.25) 75%),url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=2000&q=88');background-size:cover;background-position:center}
+.hero-bg{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(23,18,14,.92) 0%,rgba(23,18,14,.65) 46%,rgba(23,18,14,.25) 75%),url('../assets/pour-over-coffee.webp');background-size:cover;background-position:center}
 .hero .container{position:relative;z-index:2}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:end}
 .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:900;color:var(--gold2);margin-bottom:16px}

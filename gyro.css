@@ -1,0 +1,15 @@
+:root{--gold:#ffbd39;--ivory:#fff6e3;--ink:#211914;--muted:#67594a}
+.hero{background:#31120c;grid-template-columns:1.09fr 1fr}
+.hero-photo>img{filter:brightness(.9) contrast(1.05)}.hero-stamp{border-radius:50%;outline:2px dashed #31120c;outline-offset:-8px}
+.hero-copy{background:linear-gradient(135deg,#501b0f,#2a110c);border-inline:1px solid #ffffff24}
+html[lang=en] .hero h1{font-size:clamp(60px,6vw,116px);letter-spacing:-.06em;text-transform:uppercase;line-height:.94}
+.hero-details,.hero-copy>p{color:#ffe3c6}
+.menu-section{padding-block:6vw}.food-image{overflow:hidden}.food-image img{transition:transform .45s ease}.food-image:hover img{transform:scale(1.045)}
+button:focus-visible,a:focus-visible{outline-color:#ff8800!important}
+@media(max-width:850px){.hero{display:flex;flex-direction:column}.hero .hero-photo{min-height:290px}.hero .hero-copy{padding:32px 6%}.hero .hero-stamp{width:115px;height:115px}.hero .hero-stamp b{font-size:20px}html[lang=en] .hero h1{font-size:12vw}.hero .hero-buttons{gap:16px}}
+
+:focus-visible{outline:3px solid #2779ee;outline-offset:4px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+body .hero{background:#ffc644;display:grid;grid-template-columns:52% 48%;padding:3vw 5%;align-items:center}.hero .hero-copy{grid-area:1/1;background:none;border:none;color:#341910;padding:3vw 4vw 3vw 0}.hero .hero-copy :is(h1,h1 span,h1 em,p,.hero-details,.eyebrow,.hero-details span){color:#341910}.hero .hero-copy h1 em{color:#9a2007}.hero .hero-photo{min-height:clamp(410px,40vw,760px);border-radius:45% 45% 14px 14px;transform:rotate(3deg);border:6px solid #37190f}.hero .hero-stamp{background:#fff3d7;color:#37190f}.hero .hero-buttons a,.hero .hero-buttons button{background:#311610;color:white;border-radius:50px}.menu-section .food-image{border-radius:22px 22px 0 0}.menu-section .food-card{border:2px solid #311610;border-radius:24px}.menu-section .menu-tools{border-block:2px solid;padding-block:15px}
+@media(max-width:850px){body .hero{display:flex;padding:0 5% 30px}.hero .hero-copy{order:-1;padding:32px 0}.hero .hero-photo{width:94%;min-height:320px}} 
+.hero .hero-buttons a{padding:16px}.hero .hero-buttons a:hover{color:#33170a;background:#fff1db}

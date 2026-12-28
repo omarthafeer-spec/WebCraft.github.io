@@ -1,4 +1,4 @@
-window.WebCraftScope = function(blueprint) {
+window.WebCraftScope = function(blueprint,extras) {
   const unspecified=['','Not decided yet'];
   const fields=[];
   const sections=[...blueprint.querySelectorAll('.blueprint-step[data-index]')].slice(0,7);
@@ -29,7 +29,7 @@ window.WebCraftScope = function(blueprint) {
   make(1,'Page names','textarea',[],'Example: Home, About, Menu, Gallery, Contact');
   make(2,'Translation readiness','select',['Only one language needed','I will provide both languages','I need translation help'],'Language setup and content translation are different services. Translation help is quoted after reviewing the text.');
   make(3,'Content editing needs','select',['No editing tools needed','Edit text and photos','Manage products or menu','Multiple staff accounts']);
-  make(3,'Approximate product count','select',['No products','1–25 products','26–100 products','More than 100 products']);
+  make(3,'Approximate product count','select',['No products','1–10 products','11–25 products','26–100 products','More than 100 products']);
   make(3,'Order fulfilment','select',['Display only; no orders','Enquiries through WhatsApp','Pickup','Local delivery','Shipping to multiple countries']);
   make(3,'Payment provider status','select',['No online payment needed','I already have an approved account','I need help choosing a provider']);
   make(3,'External integrations','textarea',[],'Example: CRM, delivery service, accounting software');
@@ -40,8 +40,8 @@ window.WebCraftScope = function(blueprint) {
   make(4,'Design direction','select',['Clean and minimal','Warm and welcoming','Dark and premium','Bright and playful']);
   make(4,'Reference websites','textarea');
   const additions=document.createElement('fieldset');additions.className='scope-additions';
-  additions.innerHTML='<legend>Optional priced additions</legend><label><input type="checkbox" value="premium_motion"><span>Extra motion: +JOD 120 for Basic; included in Professional and Premium.</span></label><label><input type="checkbox" value="brand_system"><span>Mini brand system: +JOD 180. Final deliverables agreed in the quote.</span></label>';
-  sections[4].querySelector('.scope-details').append(additions);
+  additions.innerHTML='<legend>Optional priced additions</legend><label><input type="checkbox" value="premium_motion"><span><b>Premium motion</b> <small>Custom transitions and animations for this project</small> +<bdi>JOD '+extras.premium_motion.price+'</bdi></span></label><label><input type="checkbox" value="brand_system"><span><b>Mini brand system</b> <small>Colour and type direction for the website</small> +<bdi>JOD '+extras.brand_system.price+'</bdi></span></label>';
+  sections[4].querySelector('.blueprint-actions').before(additions);
   make(5,'Existing domain','select',['I already own a domain','I need a new domain']);
   make(5,'Existing hosting','select',['I already have hosting','I need hosting advice']);
   make(5,'Existing site / migration','select',['This is a new website','Replace an existing site','Migrate content and URLs'],'Hosting, domain renewals, paid images, translations and migration are excluded from the displayed estimate.');
@@ -49,6 +49,23 @@ window.WebCraftScope = function(blueprint) {
   make(6,'Budget range (JOD)','select',['Under 300','300–600','600–1,000','Over 1,000']);
   make(6,'Other requirements','textarea',[],'Mention your must-have features. Do not include passwords, card details or sensitive customer data.');
   make(3,'Booking workflow','select',['WhatsApp reservation enquiry','Simple appointment calendar','Tables, staff or complex availability']);
+
+  const intro=sections[0].querySelector('.scope-details');
+  intro.open=true;intro.querySelector('summary').textContent='Business and goal (optional)';
+  sections[0].prepend(intro);
+  const field=name=>fields.find(f=>f.title===name).input;
+  function sync(a){
+    const shop=['store','catalogue','whatsapp'].includes(a.type);
+    for(const [title,on] of Object.entries({
+      'Booking workflow':a.functions?.includes('booking'),
+      'Payment provider status':a.type==='store'||a.functions?.includes('payment_gateway'),
+      'Translation readiness':a.language==='bilingual',
+      'Approximate product count':shop,
+      'Order fulfilment':shop
+    })){
+      const el=field(title);el.disabled=!on;el.closest('label').hidden=!on
+    }
+  }
   const brief=document.createElement('section');brief.className='scope-brief';
   brief.innerHTML='<h4>Your project brief</h4><p>Detailed requirements are for scoping, not an automatic fixed-price promise. Only the listed priced additions are counted in the total.</p><dl class="scope-answers"></dl><h4>Itemised estimate</h4><div class="scope-costs"></div>';
   blueprint.querySelector('.blueprint-result').append(brief);
@@ -60,19 +77,19 @@ window.WebCraftScope = function(blueprint) {
     group.append(dt,dd);root.append(group);
   }
   return {
-    values:()=>Object.fromEntries(fields.map(f=>[f.title,f.input.value||''])),
+    sync,values:()=>Object.fromEntries(fields.filter(f=>!f.input.disabled).map(f=>[f.title,f.input.value||''])),
     extras:()=>[...additions.querySelectorAll('input')].filter(i=>i.checked).map(i=>i.value),
     valid:()=>fields.every(f=>!f.input.value || !f.input.checkValidity || f.input.checkValidity()),
     reset:()=>{fields.forEach(f=>f.input.value='');additions.querySelectorAll('input').forEach(i=>i.checked=false);brief.querySelector('.scope-answers').replaceChildren();brief.querySelector('.scope-costs').replaceChildren();},
-    update:(plan,ids,extras,base,included=[])=>{
+    update:(plan,ids,extras,base,included=[],scopeText,upgrade)=>{
       const list=brief.querySelector('.scope-answers');list.replaceChildren();
       sections.forEach(panel=>{
         const selected=[...panel.querySelectorAll('.blueprint-option.selected')].map(b=>sourceLabels.get(b));
         selected.forEach(value=>row(list,sourceLabels.get(panel.querySelector('h3')),value));
       });
-      fields.forEach(f=>{if((f.input.value||'').trim())row(list,f.title,f.input.value.trim(),f.type!=='select');});
+      fields.forEach(f=>{if(!f.input.disabled&&(f.input.value||'').trim())row(list,f.title,f.input.value.trim(),f.type!=='select');});
       const costs=brief.querySelector('.scope-costs');costs.replaceChildren();
-      row(costs,'Base package','JOD '+base);
+      row(costs,'Scope',scopeText);if(upgrade)row(costs,'Package choice',upgrade);row(costs,'Base package','JOD '+base);
       ids.forEach(id=>row(costs,extras[id].name,'JOD '+extras[id].price));
       included.forEach(id=>row(costs,extras[id].name,'Included in the selected package'));
       // Detailed requirements are reviewed, never silently priced as included.

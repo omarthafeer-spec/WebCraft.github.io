@@ -42,7 +42,7 @@
     return 'مرحبًا WebCraft، أود مناقشة الباقة '+translate(plan)+'. الميزانية التقديرية: '+total.toLocaleString('en-US')+' دينار أردني. الإضافات: '+(extras.length?extras.map(translate).join('، '):'لا يوجد')+'. أرجو تأكيد متطلبات مشروعي وعرض السعر.';
   };
   const whatsapp = value => {
-    if (dictionary[value]) return dictionary[value];
+    if(value.includes('\n'))return value.split('\n').map(whatsapp).join('\n');if (dictionary[value]) return dictionary[value];
     let m;
     if ((m=value.match(/^Hello WebCraft, I'd like to discuss the (.+) package\. Estimated budget: JOD ([\d,]+)\. Extras: (.+)\. Please confirm my project scope and quote\.$/))) return quote(m[1],m[3]==='None'?[]:m[3].split(', '),Number(m[2].replaceAll(',','')));
     if ((m=value.match(/^Hello WebCraft, I like the (.+) (Restaurant|Coffee house|Artisan bakery) concept and would like to discuss a website for my business\.$/))) return 'مرحبًا WebCraft، أعجبني نموذج '+arabicName(m[1])+' ('+translate(m[2])+') وأود مناقشة تصميم موقع لمشروعي.';
@@ -90,17 +90,17 @@
         const link=new URL(a.dataset.englishHref);
         if(language==='ar') link.searchParams.set('text',whatsapp(link.searchParams.get('text')||''));
         if(a.href!==link.href) a.href=link.href;
-      } else if(href.startsWith('mobile-essentials-demo.html') || href.includes('/mobile-essentials-demo.html') || href.startsWith('mobile-essentials.html') || href.includes('/mobile-essentials.html') || href.startsWith('index.html') || href.includes('/index.html') || href.includes('/concept.html') || href.startsWith('concept.html') || href.startsWith('/#') || href.startsWith('/?') || href.startsWith('/concept.html')){
+      } else if(/(?:^|\/)(?:gyromania\/|qahwa\/|salt-sage\/|the-couch\/|qahwa-time-demo\.html)(?:\?|$)/.test(href) || href.startsWith('mobile-essentials-demo.html') || href.includes('/mobile-essentials-demo.html') || href.startsWith('mobile-essentials.html') || href.includes('/mobile-essentials.html') || href.includes('work.html') || href.startsWith('index.html') || href.includes('/index.html') || href.includes('/concept.html') || href.startsWith('concept.html') || href.startsWith('/#') || href.startsWith('/?') || href.startsWith('/concept.html')){
         const link=new URL(href,location.href);
         link.searchParams.set('lang',language);
-        const target=link.pathname+link.search+link.hash;
+        const target=location.protocol==='file:'?link.href:link.pathname+link.search+link.hash;
         if(href!==target)a.setAttribute('href',target);
       }
     });
   }
   function metadata() {
     if(language==='en'){document.title=originalTitle;}
-    else if(document.body.classList.contains('case')){document.title=translate(originalTitle);}
+    else if(document.querySelector('.directory'))document.title='WebCraft — كل المشاريع';else if(document.body.classList.contains('case')){document.title=translate(originalTitle);}
     else if(document.querySelector('.site-header')){
       const params=new URLSearchParams(location.search);
       const brand={sufra:'سفرة',sahab:'سحاب',forn:'فرن',nabaa:'سفرة'}[params.get('project')]||'سحاب';

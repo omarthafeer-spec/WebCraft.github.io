@@ -1,0 +1,17 @@
+body.studio{isolation:isolate}
+#tide{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(151deg,transparent 26%,#aa57294a 53%,#71929d66 70%,transparent);opacity:.22;mask-image:linear-gradient(transparent 16%,black 31%)}
+#tide canvas{width:100%;height:100%;display:block}
+#tide-space{height:clamp(105px,16vh,215px);margin-top:-1vw}
+#tide-control:not([hidden]){display:block;position:relative;min-height:44px;border:1px solid currentColor;font:600 12px/1.4 Arial;color:#25211c;background:#faf6ee;padding:10px 14px;border-radius:40px;cursor:pointer}
+html[data-theme=dark] #tide-control{background:#161919;color:#fff5e3}
+#tide-control:focus-visible{outline:3px solid #ec6537;outline-offset:3px}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){#tide canvas,#tide-space{display:none}}
+#tide{opacity:1;mask-image:linear-gradient(transparent 16%,#0002 31%,#0003 85%),linear-gradient(transparent var(--a,110vh),#000a var(--b,115vh),#000a var(--c,120vh),transparent var(--d,130vh))}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){#tide{display:none}}
+
+#tide-space:not([hidden]){display:flex;align-items:center;justify-content:flex-end;padding-inline:8px}
+.directory #tide-space{margin:1rem 0}
+body.studio .floating-contact.tide-clear:not(:focus){visibility:hidden!important;transition:none}
+html body.studio main#home :is(section.profile,section#packages,section#blueprint,section#process,section.faq){background-color:rgb(24 25 22 / 93%)!important}
+html body.studio main#home section.directory#work{background-color:transparent!important}
+#tide-control:focus-visible{outline:3px solid #161616;box-shadow:0 0 0 7px #fff}
